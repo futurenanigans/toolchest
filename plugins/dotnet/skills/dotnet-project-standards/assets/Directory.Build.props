@@ -9,6 +9,13 @@
     <!-- IDE0005 (unused usings) is enforced at build only when the documentation file is generated; CS1591 is suppressed because application members carry no doc comments; a packaged library removes it from NoWarn in its own project -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <!-- Every Meziantou rule starts off; .editorconfig turns on the ones the standard uses -->
+    <MeziantouAnalysisMode>None</MeziantouAnalysisMode>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- MA0002 flags string sorts and collections without an explicit comparer, which no SDK analyzer covers -->
+    <PackageReference Include="Meziantou.Analyzer" Version="3.0.344" PrivateAssets="all" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" />
+  </ItemGroup>
 
 </Project>

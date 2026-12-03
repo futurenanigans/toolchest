@@ -47,12 +47,12 @@ The `writing:comments` skill governs `///` exactly as it governs `//`. A public 
 ## Analyzer rules that bite here
 
 - Collection properties are get-only (CA2227), and public APIs expose `Collection<T>` or `ReadOnlyCollection<T>` instead of `List<T>` (CA1002)
-- Explicit `StringComparison` on string comparison and ordering calls (CA1310)
+- String comparison is ordinal by default: `StringComparison.Ordinal` or `OrdinalIgnoreCase` on every comparison, search and equality call (CA1307, CA1309, CA1310), and `StringComparer.Ordinal` or `OrdinalIgnoreCase` on every string sort, `Dictionary`, `HashSet` and sorted collection (MA0002). Culture-sensitive comparison is for text ordered or matched for a person to read, and names the culture it uses. Casing and formatting name a culture too: `ToUpperInvariant`, `CultureInfo.InvariantCulture` (CA1311, CA1305), and `string.Create(CultureInfo.InvariantCulture, $"...")` for an interpolated string or concatenation holding a number or date (MA0075, MA0076).
 - Naming is IDE1006, from the naming rules in the standard `.editorconfig`. Those rules cannot select by attribute, so a `[ThreadStatic]` field named `t_` takes a suppression at its declaration.
 
 Fix warnings when they appear. Suppress only with a written reason at the suppression site.
 
-No TODO comments. The `writing:comments` skill bans them, and no analyzer in the standard setup reports them, so check the lines written; the work goes in the tracker or gets finished.
+No TODO comments (MA0026). The `writing:comments` skill bans them; the work goes in the tracker or gets finished.
 
 A C# project without the standard `.editorconfig` and `Directory.Build.props` gets one mention and an offer to add them; the `dotnet-project-standards` skill holds the canonical files and the setup procedure.
 

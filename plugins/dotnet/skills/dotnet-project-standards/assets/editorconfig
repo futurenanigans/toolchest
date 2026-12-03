@@ -182,6 +182,16 @@ dotnet_diagnostic.CA1852.severity = none
 dotnet_diagnostic.CA1848.severity = none
 dotnet_diagnostic.CA1873.severity = none
 
+# ── Ordinal string comparison ─────────────────────────────────────────────────
+# Recommended mode already raises CA1305, CA1309, CA1310, CA1311, CA1858 and CA1862.
+dotnet_diagnostic.CA1307.severity = warning
+dotnet_diagnostic.MA0002.severity = warning
+dotnet_diagnostic.MA0075.severity = warning
+dotnet_diagnostic.MA0076.severity = warning
+
+# ── TODO comments (MA0026) ────────────────────────────────────────────────────
+dotnet_diagnostic.MA0026.severity = warning
+
 # ── Miscellaneous style ───────────────────────────────────────────────────────
 dotnet_style_require_accessibility_modifiers = for_non_interface_members:warning
 dotnet_diagnostic.IDE0040.severity = warning
