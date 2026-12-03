@@ -48,15 +48,17 @@ The `writing:comments` skill governs `///` exactly as it governs `//`. A public 
 
 - Collection properties are get-only (CA2227), and public APIs expose `Collection<T>` or `ReadOnlyCollection<T>` instead of `List<T>` (CA1002)
 - Explicit `StringComparison` on string comparison and ordering calls (CA1310)
-- No TODO comments. The `writing:comments` skill bans them; the work goes in the tracker or gets finished.
+- Naming is IDE1006, from the naming rules in the standard `.editorconfig`. Those rules cannot select by attribute, so a `[ThreadStatic]` field named `t_` takes a suppression at its declaration.
 
 Fix warnings when they appear. Suppress only with a written reason at the suppression site.
+
+No TODO comments. The `writing:comments` skill bans them, and no analyzer in the standard setup reports them, so check the lines written; the work goes in the tracker or gets finished.
 
 A C# project without the standard `.editorconfig` and `Directory.Build.props` gets one mention and an offer to add them; the `dotnet-project-standards` skill holds the canonical files and the setup procedure.
 
 ## Build discipline
 
-`TreatWarningsAsErrors` fails the build on unused code, so clean up orphaned fields, usings, and helper methods after any refactor. Run a full build after a refactoring pass before moving on.
+The standard `.editorconfig` reports unused usings (IDE0005), unused private members (IDE0051, IDE0052) and unused parameters (IDE0060) as warnings, so clean up orphaned fields, usings and helper methods after any refactor. The standard setup does not set `TreatWarningsAsErrors`; where a project or CI sets it, these warnings fail the build. Run a full build after a refactoring pass before moving on.
 
 ## Limits on the convention override
 
