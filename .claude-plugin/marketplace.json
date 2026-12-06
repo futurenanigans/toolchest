@@ -44,6 +44,15 @@
       "description": "Consolidate Claude memory files"
     },
     {
+      "name": "mortise",
+      "source": {
+        "source": "archive",
+        "url": "https://github.com/futurenanigans/mortise-dist/releases/download/v0.2.0-alpha.1/mortise-plugin-0.2.0-alpha.1.zip",
+        "sha256": "ab0493aebc063b162ce600b890123dfc0d0943c0cc6a8ca122d47552555314e1"
+      },
+      "description": "Rust semantic analysis and safety guardrails on every edit (alpha, linux-x64). Carries a native mortise binary and runs a warm rust-analyzer host; needs a Rust toolchain on PATH"
+    },
+    {
       "name": "refactoring",
       "source": "./plugins/refactoring",
       "description": "Code health, architecture, dead code, pattern and defect scans, plus the feature-architect, task-implementer and implementation-reviewer agents, with the git gate on task-implementer"
