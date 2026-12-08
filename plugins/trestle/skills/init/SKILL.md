@@ -15,7 +15,7 @@ Configure Trestle cleanly at two layers:
 
 ### 1. Inspect Current State & Environment
 1. Call `config_get` (with `repoRoot` and `scope: "effective"`) to see current defaults and whether user/repo configs already exist.
-2. Check which external CLIs are installed and authenticated on this machine (`claude`, `codex`, `opencode`, `agy`, `pi`) and inspect the repository root for project files (`Cargo.toml`, `package.json`, `*.sln`/`*.csproj`, `go.mod`, `pyproject.toml`, `.mortise/config.json`).
+2. Check which external CLIs are installed and authenticated on this machine (`claude`, `codex`, `opencode`, `agy`, `pi`) and inspect the repository root for project files (`Cargo.toml`, `package.json`, `*.sln`/`*.csproj`, `go.mod`, `pyproject.toml`, `.mortise/enabled`).
 
 ### 2. Configure User Defaults (`scope: "user"`)
 Ask the user (or confirm sensible defaults) for:
@@ -89,7 +89,7 @@ Ask whether the user wants repo config checked in (`inRepo: true` → `<repo>/.t
 - **Verification checks (`checks`):**
   - Define `commands` tailored to the repo, marking fast lint/typecheck/unit checks with `heavy: false` (a run made only of such steps skips the check mutex and never waits behind another worktree's build) and leaving full builds/integration/mutation checks as `heavy: true` (default).
   - Add optional `metricPattern` (regex with capture group) on benchmark commands if tracking a scalar metric.
-  - Set `includeMortise` and `timeoutMs` as appropriate.
+  - Set `includeMortise` and `timeoutMs` as appropriate. A repository with `.mortise/enabled` gets `mortise check` and `mortise layers check` steps, run as `mortise` from Trestle's own PATH. Where `mortise` is not on that PATH, set `checks.mortiseCommand` in the user scope to the plugin's launcher (`<plugin install dir>/bin/mortise`).
 - **Resource limits (`resources`):**
   - For heavy compiled repos (Rust workspaces, large .NET solutions): recommend `maxParallel: 1` (or `maxParallel: 2` with `perAgentMaxMemMb` and `partitionThreads: true`).
   - For lightweight TS/Python/Go repos: `maxParallel: 2` to `3` works well.

@@ -46,6 +46,7 @@ const config = z.strictObject({
   checks: z.strictObject({
     commands: checks.optional(),
     includeMortise: z.boolean().optional(),
+    mortiseCommand: command.optional(),
     timeoutMs: durationMs.optional(),
     allowEmpty: z.boolean().optional(),
   }).optional(),

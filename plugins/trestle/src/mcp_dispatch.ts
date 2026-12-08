@@ -161,6 +161,7 @@ const handlers = {
       worktreePath: wtPath,
       commands: explicitCmds && explicitCmds.length > 0 ? explicitCmds : config.checks?.commands,
       includeMortise: args.includeMortise ?? config.checks?.includeMortise,
+      mortiseCommand: config.checks?.mortiseCommand,
       mutationSessionId: args.mutationSessionId,
       timeoutMs: args.timeoutMs ?? config.checks?.timeoutMs,
       allowEmpty: args.allowEmpty ?? config.checks?.allowEmpty,

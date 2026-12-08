@@ -30,6 +30,7 @@ export interface AgentCliConfig {
 export interface ChecksConfig {
   commands?: CheckCommandSpec[]
   includeMortise?: boolean
+  mortiseCommand?: CommandSpec
   timeoutMs?: number
   allowEmpty?: boolean
 }

@@ -20,6 +20,7 @@ export function gateCheckOptions(contract: Contract, config: TrestleConfig): Omi
   return {
     commands: contract.checks && contract.checks.length > 0 ? contract.checks : config.checks?.commands,
     includeMortise: contract.includeMortise ?? config.checks?.includeMortise,
+    mortiseCommand: config.checks?.mortiseCommand,
     mutationSessionId: contract.mutationSessionId,
     timeoutMs: config.checks?.timeoutMs,
     allowEmpty: config.checks?.allowEmpty,

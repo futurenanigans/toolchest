@@ -165,3 +165,21 @@ test('a JUnit report on stdout is read past the log lines a runner prints before
   }] })
   expect(report.results[0]).toMatchObject({ passed: true, failedIds: [] })
 })
+
+test('Mortise steps follow the .mortise/enabled opt-in and run the configured command', async () => {
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'trestle-mortise-chk-'))
+  tempDirs.push(dir)
+  await fs.mkdir(path.join(dir, '.mortise'))
+  await fs.writeFile(path.join(dir, '.mortise', 'config.json'), '{}')
+  const mortiseCommand = ['bun', '-e', 'console.error(process.argv.slice(1).join(" ")); process.exit(1)']
+
+  const configOnly = await runChecks({ worktreePath: dir, mortiseCommand, allowEmpty: true })
+  expect(configOnly.results).toEqual([])
+
+  await fs.writeFile(path.join(dir, '.mortise', 'enabled'), '')
+  const enabled = await runChecks({ worktreePath: dir, mortiseCommand })
+  expect(enabled.results.map(result => [result.name, result.excerpt])).toEqual([
+    ['mortise-check', 'check --json'],
+    ['mortise-layers', 'layers check'],
+  ])
+})

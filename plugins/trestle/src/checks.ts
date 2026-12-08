@@ -38,6 +38,7 @@ export interface CheckRunOptions {
   worktreePath: string
   commands?: CheckCommandSpec[]
   includeMortise?: boolean
+  mortiseCommand?: CommandSpec
   mutationSessionId?: string
   timeoutMs?: number
   onlySteps?: ReadonlySet<string>
@@ -49,6 +50,9 @@ const EXCERPT_HEAD_CHARS = 6_000
 const EXCERPT_TAIL_CHARS = 10_000
 
 const checkMutex = new Mutex()
+
+const MORTISE_OPT_IN = path.join('.mortise', 'enabled')
+const DEFAULT_MORTISE_COMMAND = 'mortise'
 
 async function exists(p: string): Promise<boolean> {
   try {
@@ -127,13 +131,14 @@ async function detectDefaultSteps(
     }
   }
 
-  if (options.includeMortise !== false && (await exists(path.join(worktreePath, '.mortise', 'config.json')))) {
-    steps.push({ name: 'mortise-check', command: 'mortise', args: ['check', '--json'] })
-    steps.push({ name: 'mortise-layers', command: 'mortise', args: ['layers', 'check'] })
+  if (options.includeMortise !== false && (await exists(path.join(worktreePath, MORTISE_OPT_IN)))) {
+    const mortise = options.mortiseCommand ?? DEFAULT_MORTISE_COMMAND
+    steps.push({ name: 'mortise-check', command: mortise, args: ['check', '--json'] })
+    steps.push({ name: 'mortise-layers', command: mortise, args: ['layers', 'check'] })
     if (options.mutationSessionId) {
       steps.push({
         name: 'mortise-mutation',
-        command: 'mortise',
+        command: mortise,
         args: ['mutation', 'check', '--session-id', options.mutationSessionId],
       })
     }
