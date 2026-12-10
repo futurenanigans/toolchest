@@ -47,8 +47,8 @@
       "name": "mortise",
       "source": {
         "source": "archive",
-        "url": "https://github.com/futurenanigans/mortise-dist/releases/download/v0.2.0-alpha.2/mortise-plugin-0.2.0-alpha.2.zip",
-        "sha256": "75c6596532449733a18850af7fc6bfa835efddd0e396c44c09fb7ff9bf7152d8"
+        "url": "https://github.com/futurenanigans/mortise-dist/releases/download/v0.2.0-alpha.3/mortise-plugin-0.2.0-alpha.3.zip",
+        "sha256": "e70440249b7129f9d48f9bd64f196adc402278dfb438ffc9b22dad92700705ee"
       },
       "description": "Rust semantic analysis and safety guardrails on every edit (alpha, linux-x64 with glibc 2.28+). Carries a native mortise binary and runs a warm rust-analyzer host; needs a Rust toolchain on PATH"
     },
