@@ -21,6 +21,7 @@ CI validates every plugin and runs the tests with Claude Code 2.1.332; that is t
 | Plugin | Needs |
 | :- | :- |
 | `awl` | the .NET 10 SDK (it loads solutions through MSBuild, so the runtime alone is not enough) |
+| `db-info` | the .NET 10 runtime, and read access to a SQL Server |
 | `dotnet` | the .NET SDK and `git`; Docker if the tests use Testcontainers |
 | `gimlet` | `bash` and `curl`, `git` for baselines, `cosign` for `gimlet update`; each scanner or probe whose own prerequisite (`dotnet`, the .NET 10 runtime, `npm`, `uv`, Java 17+) is missing is skipped |
 | `loom` | `bun`, on linux-x64 (glibc) or windows-x64 |
@@ -40,6 +41,7 @@ The three analyzers are opt-in per repository. Awl does nothing until the reposi
 | Plugin | What it does |
 | :- | :- |
 | [`awl`](https://github.com/futurenanigans/awl-dist) | Roslyn semantic analysis on every C# edit. It denies an edit that breaks a rule and reports design advisories, with a skill that explains each rule and how to resolve it. Installed from a sha256-pinned awl-dist release; needs the .NET 10 SDK on PATH. |
+| [`db-info`](https://github.com/futurenanigans/db-info-dist) | Inspects a live SQL Server catalog read-only: finds objects and columns, describes tables, indexes, procedure parameters and result shapes, traces dependencies, samples data and runs one guarded `SELECT`. Every command runs in a transaction that is rolled back, and connection strings come only from user-secrets, never the command line. Installed from a sha256-pinned db-info-dist release; needs the .NET 10 runtime on PATH. |
 | [`dotnet`](plugins/dotnet/README.md) | C# conventions that follow Microsoft's style over a project's local one, a skill that installs a standard `.editorconfig` and `Directory.Build.props`, and a NuGet update workflow that updates in tested groups and commits locally. |
 | [`gimlet`](plugins/gimlet/README.md) | Runs C#/.NET security scanners over a repository (opengrep with a bundled ruleset, the SDK's Security analyzers, Dotnetarium taint analysis, NuGet and OSV vulnerable-package checks, Betterleaks secrets) and probes a running API through its OpenAPI document (Spectral, Schemathesis, ZAP), merging everything into one findings file. A skill picks the scan (whole tree, a path, or only what a branch introduced) and triages the findings. Each tool it downloads is pinned to a version and installed on first use. |
 | [`lam`](plugins/lam/README.md) | Local Agent Monitor. It adds advice when an edit or command looks like a process shortcut (a skipped or deleted test, a test run piped past its exit code, a pasted credential), blocks a read of a credential file, counts those corrections, draws a status line and fetches from git at session start. |
