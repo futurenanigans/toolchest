@@ -18,8 +18,8 @@
       "name": "db-info",
       "source": {
         "source": "archive",
-        "url": "https://github.com/futurenanigans/db-info-dist/releases/download/v0.1.0-alpha.2/db-info-plugin-0.1.0-alpha.2.zip",
-        "sha256": "c8c73925f9643f0e63a12d49d8689e67a5f2c47389bbc38e6ee840148acd9370"
+        "url": "https://github.com/futurenanigans/db-info-dist/releases/download/v0.1.0-alpha.3/db-info-plugin-0.1.0-alpha.3.zip",
+        "sha256": "e953d42aad415011c7e6bb1903cc197de18c79e2619c4c67aa819567eccf0722"
       },
       "description": "Read-only SQL Server catalog inspector (alpha): finds objects and columns, describes tables, indexes, procedure parameters and result shapes, traces dependencies, samples data and runs one guarded SELECT, against connection strings kept in user-secrets. Carries db-info.dll and runs it with dotnet; needs the .NET 10 runtime"
     },
