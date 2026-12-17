@@ -36,7 +36,7 @@ CI validates every plugin and runs the tests with Claude Code 2.1.332; that is t
 
 The three analyzers are opt-in per repository. Awl does nothing until the repository has `.awl/awl.json` naming a target; `/awl:awl-enable` writes it. Loom selects its rules from `.loom/loom.json`; `/loom:working-with-loom` covers configuring it. Mortise stays silent until `.mortise/enabled` exists at the repository root; `/mortise:mortise-enable` sets it up.
 
-`db-info` reaches only databases registered in user-secrets under id `db-info`, one `ConnectionStrings:<name>` key each, so no connection string passes through the command line: `dotnet user-secrets set "ConnectionStrings:<name>" "<connection string>" --id db-info`. Give it a login limited to `db_datareader`; its own guards are a rolled-back transaction and a parser that admits one `SELECT`, which the server does not enforce.
+`db-info` reaches only databases registered in user-secrets under id `db-info`, one `ConnectionStrings:<name>` key each, so no connection string passes through the command line: `dotnet user-secrets set "ConnectionStrings:<name>" "<connection string>" --id db-info`. `/db-info:setup` walks through it and verifies the connection. Give it a login limited to `db_datareader`; its own guards are a rolled-back transaction and a parser that admits one `SELECT`, which the server does not enforce.
 
 ## Plugins
 
