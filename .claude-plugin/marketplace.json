@@ -9,8 +9,8 @@
       "name": "awl",
       "source": {
         "source": "archive",
-        "url": "https://github.com/futurenanigans/awl-dist/releases/download/v0.1.0-alpha.13/awl-plugin-0.1.0-alpha.13.zip",
-        "sha256": "777f0369d7b534a5377b13394769759b9159120f1f1c9c0f9cc0ad69c4726724"
+        "url": "https://github.com/futurenanigans/awl-dist/releases/download/v0.1.0-alpha.14/awl-plugin-0.1.0-alpha.14.zip",
+        "sha256": "4accc38b980994a129569fd45e0b738ef64bad7b832199592e585c01c017841a"
       },
       "description": "Roslyn semantic analysis on every C# edit (alpha). Carries awl.dll and runs it with dotnet; needs the .NET 10 SDK"
     },
