@@ -45,7 +45,7 @@
         "url": "https://github.com/futurenanigans/loom-dist/releases/download/v0.1.0-alpha.7/loom-plugin-0.1.0-alpha.7.zip",
         "sha256": "9db515f4ff9d73fd9c5ba543f9b710b192a667fa9b233d16339f7faf5f731686"
       },
-      "description": "TypeScript, JavaScript and Vue analysis on every edit (alpha, linux-x64 and windows-x64). Runs on the machine's Bun and carries its engine; needs Bun on PATH"
+      "description": "TypeScript, JavaScript and Vue analysis on every edit (alpha, linux-x64 with glibc, windows-x64 and darwin-arm64). Runs on the machine's Bun and carries its engine; needs Bun on PATH"
     },
     {
       "name": "memory",
@@ -59,7 +59,7 @@
         "url": "https://github.com/futurenanigans/mortise-dist/releases/download/v0.2.0-alpha.5/mortise-plugin-0.2.0-alpha.5.zip",
         "sha256": "a6be1b703651310914e8dd8e332609e17e617192d0bed7a6d97a001d1fa2a393"
       },
-      "description": "Rust semantic analysis and safety guardrails on every edit (alpha, linux-x64 with glibc 2.28+ and darwin-arm64). Carries a native mortise binary and runs a warm rust-analyzer host; needs a Rust toolchain on PATH"
+      "description": "Rust semantic analysis and safety guardrails on every edit (alpha, linux-x64 with glibc 2.28+, darwin-arm64, darwin-x64 and windows-x64). Carries native mortise builds and runs a warm rust-analyzer host; needs a Rust toolchain on PATH, and Bun on Windows"
     },
     {
       "name": "refactoring",
