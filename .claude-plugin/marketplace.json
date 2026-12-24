@@ -42,8 +42,8 @@
       "name": "loom",
       "source": {
         "source": "archive",
-        "url": "https://github.com/futurenanigans/loom-dist/releases/download/v0.1.0-alpha.6/loom-plugin-0.1.0-alpha.6.zip",
-        "sha256": "e9c831975278f2ae132c0ebb8bf9dfb26ec1257e715233df3bfec50b8aef57b3"
+        "url": "https://github.com/futurenanigans/loom-dist/releases/download/v0.1.0-alpha.7/loom-plugin-0.1.0-alpha.7.zip",
+        "sha256": "9db515f4ff9d73fd9c5ba543f9b710b192a667fa9b233d16339f7faf5f731686"
       },
       "description": "TypeScript, JavaScript and Vue analysis on every edit (alpha, linux-x64 and windows-x64). Runs on the machine's Bun and carries its engine; needs Bun on PATH"
     },
