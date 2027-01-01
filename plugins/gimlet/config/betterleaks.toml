@@ -1,0 +1,11 @@
+title = "Betterleaks defaults without repository storage and compiled build output"
+
+prefilter = '''
+matchesAny(attributes["path"], [
+  `(?:^|/)\.git/`,
+  `(?:^|/)(?:bin|obj)/.*\.(?:dll|dylib|exe|pdb|so)$`
+])
+'''
+
+[extend]
+useDefault = true

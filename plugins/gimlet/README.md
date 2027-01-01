@@ -21,7 +21,7 @@ Install with `/plugin install gimlet@toolchest`.
 | `dotnetarium` | [Dotnetarium](https://github.com/dotnetarium/dotnetarium) | Taint from ASP.NET Core, Razor, gRPC and SignalR inputs to injection, path, redirect and SSRF sinks, across methods | the .NET 10 runtime |
 | `packages` | `dotnet list package --vulnerable --include-transitive` | NuGet packages with GitHub advisories, direct and transitive | `dotnet` |
 | `osv` | [OSV-Scanner](https://github.com/google/osv-scanner) | Vulnerable packages in any ecosystem's manifests and lock files (npm front ends, `deps.json`) | nothing |
-| `secrets` | [Betterleaks](https://github.com/betterleaks/betterleaks) | Credentials in git history and files; reports are redacted | nothing |
+| `secrets` | [Betterleaks](https://github.com/betterleaks/betterleaks) | Credentials in git history, commit and tag messages, and files; reports are redacted, and no credential is sent to its provider | nothing |
 
 | Probe | Tool | What it finds | Needs |
 |---|---|---|---|

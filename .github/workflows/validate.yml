@@ -54,6 +54,7 @@ jobs:
       - name: Exercise Gimlet scanner outcomes
         run: |
           bash plugins/gimlet/test/scan.sh
+          bash plugins/gimlet/test/secrets.sh
           bash plugins/gimlet/test/reports.sh
       - name: Test the prose linter
         run: node --test 'plugins/writing/bin/*.test.mjs' 'plugins/writing/lint/*.test.mjs'
@@ -82,4 +83,5 @@ jobs:
         shell: bash
         run: |
           bash plugins/gimlet/test/scan.sh
+          bash plugins/gimlet/test/secrets.sh
           bash plugins/gimlet/test/reports.sh
