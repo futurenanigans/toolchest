@@ -75,7 +75,8 @@ serde = { workspace = true, features = ["derive"] }
 - Lint policy lives in `[lints]` (stable since 1.74), once per workspace, not in per-file attributes or CI flags.
 - Use `cargo add` rather than hand-editing versions; it picks the latest compatible version.
 - Commit `Cargo.lock` for binaries *and* libraries (cargo's current default is to keep it for both); build with `--locked` in CI.
-- See `references/tooling.md` for a recommended lint table, `rustfmt.toml`, `deny.toml`, and CI commands.
+- Set `[profile.dev]` and `[profile.release]` for small builds: no debug info or symbols anywhere, and release optimised for size.
+- See `references/tooling.md` for a recommended lint table, `rustfmt.toml`, `deny.toml`, the build profiles, and CI commands.
 
 ## Error handling
 
@@ -142,5 +143,6 @@ Migrate with `cargo fix --edition` then bump `edition`.
 1. `cargo fmt --all`, keeping its changes in files the task did not touch
 2. `cargo clippy --all-targets --all-features -- -D warnings`
 3. The fast pool: `cargo test` unless the project names its own command or the default run includes slow tests (and `cargo doc --no-deps` for libraries)
+4. Install a program meant for use as a copy, then `cargo clean`, under the build output rule in the `rust` skill
 
 Don't disable a clippy lint to make it pass unless the lint is wrong for that spot, and then use `#[expect(clippy::name, reason = "...")]` so it self-cleans.

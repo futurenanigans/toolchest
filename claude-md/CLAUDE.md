@@ -205,9 +205,9 @@ Guidance that applies only to some files ships as a skill in the named plugin. E
 | `code-organization` | refactoring | file placement, new files and folders |
 | `test-quality` | testing | test files |
 | `dotnet` | dotnet | C# files and projects |
-| `rust` | rust | Rust files and Cargo manifests |
+| `rust` | rust | Rust files and Cargo manifests, and before building or installing a Rust program |
 
 - **.NET**: the `dotnet` skill covers formatting and naming, DI lifetimes, async and CancellationToken, IOptions config, XML docs, analyzer codes, build discipline and hot paths. Standard Microsoft conventions win over a project's deviating local style. The `dotnet-project-standards` skill sets up `.editorconfig` and analyzers and reformats existing code.
-- **Rust**: the `rust` skill covers edition 2024 idioms, module layout, error types, unsafe, async and the pre-completion checks. The `modern-rust` skill holds the full reference for scaffolding and review. An existing project's consistent convention wins over the modern default.
+- **Rust**: the `rust` skill covers edition 2024 idioms, module layout, error types, unsafe, async, small builds, cleaning up build output and the pre-completion checks. The `modern-rust` skill holds the full reference for scaffolding and review. An existing project's consistent convention wins over the modern default.
 
 A new stack's conventions go in a skill in that stack's plugin, beside its workflow skills. Never add stack-specific rules to this global file.

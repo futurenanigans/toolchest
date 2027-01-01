@@ -87,18 +87,38 @@ unknown-registry = "deny"
 unknown-git = "deny"
 ```
 
-## Release profile
+## Build profiles
 
 ```toml
+[profile.dev]
+debug = false           # panic messages keep their file and line without it
+strip = "symbols"
+incremental = false     # its state often outgrows the crate it speeds up
+
 [profile.release]
-lto = "thin"            # "fat" for maximum, slower builds
+opt-level = "z"         # 3 for a crate measured to be too slow
+lto = "fat"
 codegen-units = 1
-strip = "symbols"       # or debug = 1 if you profile in prod
-overflow-checks = true  # cheap; turns silent wraparound into a panic
-panic = "unwind"        # keep unless embedded; Tokio isolates panicked tasks
+strip = "symbols"
+panic = "abort"         # "unwind" where code catches panics or Tokio must outlive a panicked task
 ```
 
-For faster dev builds, optimize dependencies while keeping your own crates at the default with `[profile.dev.package."*"] opt-level = 2`, and consider the `mold`/`lld` linker.
+Raise one crate's speed with `[profile.release.package.<name>] opt-level = 3` and leave the rest small. Where tests spend their time in dependencies, `[profile.dev.package."*"] opt-level = 2` speeds them up.
+
+The settings that change neither speed nor panics can cover a whole machine. In `~/.cargo/config.toml` they win over the same keys in a project's manifest:
+
+```toml
+[profile.dev]
+debug = false
+strip = "symbols"
+incremental = false
+
+[profile.release]
+debug = false
+strip = "symbols"
+```
+
+Merge them into the file if it exists. To check, run `cargo build -v` in a new crate: the `rustc` line has `strip=symbols` and neither `debuginfo` nor `incremental`. Keep `opt-level`, `lto` and `panic` in the project, because a program that relies on unwinding breaks under a machine-wide `abort`.
 
 ## CI baseline
 
