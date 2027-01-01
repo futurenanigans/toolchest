@@ -192,12 +192,60 @@ dotnet_diagnostic.MA0076.severity = warning
 # ── TODO comments (MA0026) ────────────────────────────────────────────────────
 dotnet_diagnostic.MA0026.severity = warning
 
+# ── ConfigureAwait ────────────────────────────────────────────────────────────
+# Only a packaged library needs ConfigureAwait(false); it sets CA2007 to warning in its own .editorconfig.
+dotnet_diagnostic.CA2007.severity = none
+dotnet_diagnostic.MA0004.severity = none
+
+# ── Meziantou defaults the standard turns off ─────────────────────────────────
+# MA0006 replaces ==, which is already an ordinal comparison.
+dotnet_diagnostic.MA0006.severity = none
+# MA0008 asks for StructLayout, which matters only for interop and packing.
+dotnet_diagnostic.MA0008.severity = none
+# MA0016 rejects the Collection<T> that CA1002 asks for.
+dotnet_diagnostic.MA0016.severity = none
+# MA0005, MA0010 and MA0062 repeat CA1825, CA1018 and CA2217.
+dotnet_diagnostic.MA0005.severity = none
+dotnet_diagnostic.MA0010.severity = none
+dotnet_diagnostic.MA0062.severity = none
+
+# ── Async, cancellation, time and iterators ───────────────────────────────────
+dotnet_diagnostic.MA0040.severity = warning
+dotnet_diagnostic.MA0042.severity = warning
+dotnet_diagnostic.MA0050.severity = warning
+dotnet_diagnostic.MA0079.severity = warning
+dotnet_diagnostic.MA0155.severity = warning
+dotnet_diagnostic.MA0166.severity = warning
+
+# ── CA rules outside Recommended mode ─────────────────────────────────────────
+dotnet_diagnostic.CA1002.severity = warning
+dotnet_diagnostic.CA1052.severity = warning
+dotnet_diagnostic.CA1064.severity = warning
+dotnet_diagnostic.CA1065.severity = warning
+dotnet_diagnostic.CA1813.severity = warning
+dotnet_diagnostic.CA1851.severity = warning
+dotnet_diagnostic.CA2002.severity = warning
+dotnet_diagnostic.CA2008.severity = warning
+dotnet_diagnostic.CA2100.severity = warning
+dotnet_diagnostic.CA2213.severity = warning
+dotnet_diagnostic.CA2227.severity = warning
+
+# ── Formatting, redundant casts, format strings, unused assignments ───────────
+dotnet_diagnostic.IDE0055.severity = warning
+dotnet_diagnostic.IDE0004.severity = warning
+dotnet_diagnostic.IDE0043.severity = warning
+dotnet_diagnostic.IDE0059.severity = warning
+
 # ── Miscellaneous style ───────────────────────────────────────────────────────
 dotnet_style_require_accessibility_modifiers = for_non_interface_members:warning
 dotnet_diagnostic.IDE0040.severity = warning
 csharp_prefer_simple_using_statement = true:warning
 csharp_style_namespace_declarations = file_scoped:warning
 dotnet_diagnostic.IDE0161.severity = warning
+
+# Test names follow Method_Scenario_Result.
+[{tests,test}/**.cs]
+dotnet_diagnostic.CA1707.severity = none
 
 [*.{json,yml,yaml}]
 indent_size = 2

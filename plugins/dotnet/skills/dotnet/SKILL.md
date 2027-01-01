@@ -31,7 +31,7 @@ Apply the conventions from existing knowledge rather than re-deriving them from 
 ## Wiring
 
 - **Dependency injection**: every service is registered and injected through its interface (`services.AddScoped<IOrderRepository, OrderRepository>()`, constructor parameter `IOrderRepository`), including the first and only implementation. Appropriate lifetimes: Singleton for long-lived, Scoped for request-bound, Transient for stateless.
-- **Async/await**: all I/O async, with `CancellationToken` threaded through. `ConfigureAwait(false)` on awaits in library code; application code omits it.
+- **Async/await**: all I/O async, with `CancellationToken` threaded through. `ConfigureAwait(false)` only in a packaged library, which turns CA2007 on in its own `.editorconfig`; everything else omits it.
 - **Configuration**: strongly typed classes with the `IOptions<T>` pattern and validation. URLs, timeouts, limits, and feature flags belong in `appsettings.json`.
 - **Security**: Microsoft's cryptographic APIs (`IDataProtector`, `RandomNumberGenerator`), never hand-rolled crypto.
 - **Data access**: complete transaction handling on multi-statement writes.
@@ -48,6 +48,7 @@ The `writing:comments` skill governs `///` exactly as it governs `//`. A public 
 
 - Collection properties are get-only (CA2227), and public APIs expose `Collection<T>` or `ReadOnlyCollection<T>` instead of `List<T>` (CA1002)
 - String comparison is ordinal by default: `StringComparison.Ordinal` or `OrdinalIgnoreCase` on every comparison, search and equality call (CA1307, CA1309, CA1310), and `StringComparer.Ordinal` or `OrdinalIgnoreCase` on every string sort, `Dictionary`, `HashSet` and sorted collection (MA0002). Culture-sensitive comparison is for text ordered or matched for a person to read, and names the culture it uses. Casing and formatting name a culture too: `ToUpperInvariant`, `CultureInfo.InvariantCulture` (CA1311, CA1305), and `string.Create(CultureInfo.InvariantCulture, $"...")` for an interpolated string or concatenation holding a number or date (MA0075, MA0076).
+- One top-level type per file, named after the file (MA0048): an interface, enum, record or delegate gets its own file, and a nested type stays with its parent.
 - Naming is IDE1006, from the naming rules in the standard `.editorconfig`. Those rules cannot select by attribute, so a `[ThreadStatic]` field named `t_` takes a suppression at its declaration.
 
 Fix warnings when they appear. Suppress only with a written reason at the suppression site.
@@ -58,7 +59,7 @@ A C# project without the standard `.editorconfig` and `Directory.Build.props` ge
 
 ## Build discipline
 
-The standard `.editorconfig` reports unused usings (IDE0005), unused private members (IDE0051, IDE0052) and unused parameters (IDE0060) as warnings, so clean up orphaned fields, usings and helper methods after any refactor. The standard setup does not set `TreatWarningsAsErrors`; where a project or CI sets it, these warnings fail the build. Run a full build after a refactoring pass before moving on.
+The standard `.editorconfig` reports unused usings (IDE0005), unused private members (IDE0051, IDE0052) and unused parameters (IDE0060) as warnings, so clean up orphaned fields, usings and helper methods after any refactor. A project on the standard sets `TreatWarningsAsErrors` once its build is clean, and every warning then fails the build. Run a full build after a refactoring pass before moving on.
 
 ## Limits on the convention override
 
