@@ -59,7 +59,7 @@
         "url": "https://github.com/futurenanigans/mortise-dist/releases/download/v0.2.0-alpha.15/mortise-plugin-0.2.0-alpha.15.zip",
         "sha256": "c456ec2d48318edd8439957098c593f99f36302684bd3213a5e829301eada4c5"
       },
-      "description": "Rust semantic analysis and safety guardrails on every edit (alpha, linux-x64 with glibc 2.28+, darwin-arm64, darwin-x64 and windows-x64). Carries native mortise builds and runs a warm rust-analyzer host; needs a Rust toolchain on PATH, and Bun on Windows"
+      "description": "Rust semantic analysis and safety guardrails on every edit (alpha, linux-x64 with glibc 2.28+, darwin-arm64 and windows-x64). Carries native mortise builds and runs a warm rust-analyzer host; needs a Rust toolchain on PATH, and Bun on Windows"
     },
     {
       "name": "refactoring",
